@@ -1,11 +1,11 @@
 package com.example.biblioteca_api.service.politica;
 
 import com.example.biblioteca_api.model.TipoLeitor;
+import com.example.biblioteca_api.util.Moeda;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 @Component
 public class PoliticaEmprestimoProfessor implements PoliticaEmprestimo {
@@ -40,6 +40,6 @@ public class PoliticaEmprestimoProfessor implements PoliticaEmprestimo {
     @Override
     public BigDecimal calcularMulta(long diasAtraso) {
         return multaDiaria.multiply(BigDecimal.valueOf(Math.max(diasAtraso, 0)))
-                .setScale(2, RoundingMode.HALF_UP);
+                .setScale(Moeda.CASAS_DECIMAIS, Moeda.ARREDONDAMENTO);
     }
 }

@@ -12,10 +12,9 @@ import com.example.biblioteca_api.repository.EmprestimoRepository;
 import com.example.biblioteca_api.repository.LeitorRepository;
 import com.example.biblioteca_api.repository.LivroRepository;
 import com.example.biblioteca_api.service.politica.PoliticaEmprestimo;
+import com.example.biblioteca_api.util.Moeda;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -68,7 +67,7 @@ public class EmprestimoService {
         }
 
         Emprestimo emprestimo = new Emprestimo(null, livro.getId(), leitor.getId(), hoje,
-                hoje.plusDays(politica.prazoEmDias()), null, BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
+                hoje.plusDays(politica.prazoEmDias()), null, Moeda.ZERO);
 
         return paraResponse(emprestimoRepository.save(emprestimo));
     }

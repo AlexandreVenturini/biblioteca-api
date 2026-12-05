@@ -8,13 +8,12 @@ import com.example.biblioteca_api.repository.EmprestimoRepository;
 import com.example.biblioteca_api.repository.LeitorRepository;
 import com.example.biblioteca_api.repository.LivroRepository;
 import com.example.biblioteca_api.service.politica.PoliticaEmprestimoProfessor;
+import com.example.biblioteca_api.util.Moeda;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 
@@ -43,7 +42,7 @@ public class CargaInicial implements CommandLineRunner {
         LocalDate dataEmprestimo = LocalDate.now(clock).minusDays(20);
         emprestimoRepository.save(new Emprestimo(null, refatoracao.getId(), professor.getId(), dataEmprestimo,
                 dataEmprestimo.plusDays(politicaProfessor.prazoEmDias()), null,
-                BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP)));
+                Moeda.ZERO));
 
         log.info("Carga inicial concluída: 3 livros, 2 leitores e 1 empréstimo atrasado");
     }
