@@ -104,10 +104,11 @@ Location: http://localhost:8080/emprestimos/2
 | RN09 | Livro ou leitor com empréstimo ativo não pode ser removido | 409 |
 | RN10 | Livro, leitor ou empréstimo inexistente | 404 |
 
-Os valores de prazo, limite e multa ficam no `application.yml`:
+Os valores de prazo, limite e multa, além do fuso horário usado nas datas, ficam no `application.yml`:
 
 ```yaml
 biblioteca:
+  fuso-horario: America/Sao_Paulo
   politicas:
     aluno:
       prazo-dias: 7
@@ -162,8 +163,8 @@ src/main/java/com/example/biblioteca_api/
 - **Repository como interface:** cada repositório é uma interface com nomes do Spring Data (`findAll`, `findById`, `save`, `deleteById`, `existsBy...`, `countBy...`) e uma implementação em memória com `ConcurrentHashMap` e `AtomicLong`. Assim, ao migrar para banco de dados no Bloco 3, só a implementação do repositório muda.
 - **DTOs com `record`:** a API recebe `...Request` e devolve `...Response`; as entidades nunca são expostas. A resposta do empréstimo já traz o título do livro e o nome do leitor.
 - **Strategy por tipo de leitor:** a interface `PoliticaEmprestimo` tem uma implementação para ALUNO e outra para PROFESSOR. O Spring injeta todas em uma lista, que o `EmprestimoService` transforma em um `Map<TipoLeitor, PoliticaEmprestimo>` no construtor. Não há `if` nem `switch` sobre o tipo do leitor; um novo tipo exige apenas uma nova classe.
-- **Configuração externa:** prazos, limites e multas vêm do `application.yml` via `@Value`.
-- **Datas com `Clock`:** um bean `Clock` (fuso `America/Sao_Paulo`) é injetado onde há datas; o código nunca chama `LocalDate.now()` sem argumento, o que deixa as regras de data testáveis.
+- **Configuração externa:** prazos, limites, multas e fuso horário vêm do `application.yml` via `@Value`.
+- **Datas com `Clock`:** um bean `Clock`, com o fuso definido em `biblioteca.fuso-horario`, é injetado onde há datas; o código nunca chama `LocalDate.now()` sem argumento, o que deixa as regras de data testáveis.
 - **Injeção por construtor:** com campos `final` e `@RequiredArgsConstructor` do Lombok (ou construtor explícito no `EmprestimoService`, que monta o mapa de políticas). Não há `@Autowired` em atributos.
 - **Exceções de domínio:** `RecursoNaoEncontradoException` (404) e `ConflitoException` (409), ambas unchecked e filhas de `NegocioException`, tratadas por um único `@RestControllerAdvice` que estende `ResponseEntityExceptionHandler`.
 - **Quantidade disponível calculada:** `quantidadeDisponivel` não é armazenada; é calculada como `quantidadeTotal` menos os empréstimos ativos do livro.

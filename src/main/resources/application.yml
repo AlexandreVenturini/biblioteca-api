@@ -3,6 +3,7 @@ spring:
     name: biblioteca-api
 
 biblioteca:
+  fuso-horario: America/Sao_Paulo
   politicas:
     aluno:
       prazo-dias: 7
