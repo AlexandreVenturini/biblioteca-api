@@ -22,11 +22,13 @@ public record LivroRequest(
         String isbn,
 
         @NotNull(message = "O ano de publicação é obrigatório")
-        @Min(value = 1450, message = "O ano de publicação deve ser a partir de 1450")
+        @Min(value = LivroRequest.ANO_MINIMO_PUBLICACAO, message = "O ano de publicação deve ser a partir de {value}")
         Integer anoPublicacao,
 
         @NotNull(message = "A quantidade é obrigatória")
         @Positive(message = "A quantidade deve ser maior que zero")
         Integer quantidadeTotal
 ) {
+
+    public static final int ANO_MINIMO_PUBLICACAO = 1450;
 }
