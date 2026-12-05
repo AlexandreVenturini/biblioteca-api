@@ -22,6 +22,8 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 public class CargaInicial implements CommandLineRunner {
 
+    private static final int DIAS_DESDE_EMPRESTIMO_ATRASADO = 20;
+
     private final LivroRepository livroRepository;
     private final LeitorRepository leitorRepository;
     private final EmprestimoRepository emprestimoRepository;
@@ -39,7 +41,7 @@ public class CargaInicial implements CommandLineRunner {
                 new Leitor(null, "Carlos Pereira", "carlos.pereira@ifes.edu.br", TipoLeitor.PROFESSOR));
         leitorRepository.save(new Leitor(null, "Ana Souza", "ana.souza@ifes.edu.br", TipoLeitor.ALUNO));
 
-        LocalDate dataEmprestimo = LocalDate.now(clock).minusDays(20);
+        LocalDate dataEmprestimo = LocalDate.now(clock).minusDays(DIAS_DESDE_EMPRESTIMO_ATRASADO);
         emprestimoRepository.save(new Emprestimo(null, refatoracao.getId(), professor.getId(), dataEmprestimo,
                 dataEmprestimo.plusDays(politicaProfessor.prazoEmDias()), null,
                 Moeda.ZERO));
